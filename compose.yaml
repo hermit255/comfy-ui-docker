@@ -1,0 +1,28 @@
+services:
+  comfyui:
+    build: ./comfyui
+    user: "${UID:-1000}:${GID:-1000}"
+    init: true
+    command: ${COMFYUI_ARGS:-}
+    ports:
+      # ComfyUI には認証がないため、ホスト自身からのアクセスだけを許可する
+      - "127.0.0.1:${COMFYUI_PORT:-8188}:8188"
+    volumes:
+      - ./models:/workspace/models
+      - ./input:/workspace/input
+      - ./output:/workspace/output
+      - ./custom_nodes:/workspace/custom_nodes
+      - ./user:/workspace/user
+      - comfyui_venv:/workspace/.venv
+    gpus: all
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8188/system_stats', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      start_period: 120s
+      start_interval: 3s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  comfyui_venv:

@@ -1,0 +1,10 @@
+.env
+compose.override.yaml
+
+# ComfyUI のデータ（ディレクトリだけを管理する）
+/models/*
+/input/*
+/output/*
+/custom_nodes/*
+/user/*
+!/*/.gitkeep
