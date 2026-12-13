@@ -22,11 +22,15 @@ docker compose up -d --build
 
 モデルは種類ごとに `models/` の下へ置く（例：チェックポイントは `models/checkpoints/`）。サブディレクトリは初回起動時に作られる。
 
+### Claude Code から操作する（任意）
+
+[comfy-mcp](https://github.com/Comfy-Org/comfy-mcp) を `.mcp.json` に登録済み。ComfyUI を起動した状態で、このディレクトリで Claude Code を開き、`comfy-mcp` の利用を許可する。接続の状態は `/mcp` で確認できる。
+
 ## サービス一覧
 
 | サービス | イメージ | ホストのポート | 用途 |
 |---|---|---|---|
-| comfyui | (build: ./comfyui) | 8188（127.0.0.1 のみ） | ComfyUI 本体と ComfyUI-Manager |
+| comfyui | (build: ./comfyui) | 8188（127.0.0.1 のみ） | ComfyUI 本体、ComfyUI-Manager、comfy-mcp |
 
 ## 環境変数
 
@@ -45,6 +49,7 @@ docker compose up -d --build
 docker compose ps                 # 状態を見る
 docker compose logs -f comfyui    # ログを見る
 docker compose up -d --build      # Dockerfile の変更を反映する
+docker compose restart comfyui    # 再起動（カスタムノードを追加した後など）
 docker compose down               # 停止（モデルや生成画像は残る）
 ```
 
@@ -52,3 +57,4 @@ docker compose down               # 停止（モデルや生成画像は残る�
 
 - **GPU が見つからず起動しない**：`docker run --rm --gpus all debian:13-slim nvidia-smi` で GPU の情報が表示されるかを確認する。表示されない場合は、ドライバか NVIDIA Container Toolkit の問題。
 - **`models/` などに書き込めない**：`.env` の `UID` / `GID` を、ホストの `id -u` / `id -g` に合わせる。
+- **Claude Code が `comfy-mcp` に接続できない**：`docker compose ps` で comfyui が起動しているかを確認し、`/mcp` から再接続する。コンテナを再起動・再作成したときも再接続が必要。

@@ -9,7 +9,7 @@ export VIRTUAL_ENV=/workspace/.venv
 export PATH="/workspace/.venv/bin:$PATH"
 
 # マウントした models/ に、ComfyUI 標準のサブディレクトリを用意する（既存のファイルは上書きしない）
-cp -r --update=none /opt/ComfyUI/models/. /workspace/models/
+cp -r --update=none /opt/models-skeleton/. /workspace/models/
 
 # ComfyUI-Manager の初期設定（既存の設定は上書きしない）
 mkdir -p /workspace/user/__manager

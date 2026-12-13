@@ -6,3 +6,4 @@
 | 番号 | 機能 | 日付 |
 |---|---|---|
 | [0001](0001-comfyui-environment.md) | ComfyUI の Docker 環境 | 2026-12-13 |
+| [0002](0002-comfy-mcp.md) | comfy-mcp による ComfyUI の操作 | 2026-12-13 |
